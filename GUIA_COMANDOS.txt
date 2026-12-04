@@ -1,0 +1,330 @@
+=====================================================================
+ GUIA DE COMANDOS - Proyecto Floristeria (matricula 22121299)
+ Django + SQLite + Flutter | Nivel de cuidado: estandar / fragil / especial
+=====================================================================
+Todos los comandos son para PowerShell en Windows.
+Carpeta raiz del proyecto: proyecto-floristeria
+
+Estructura:
+  dataset-floristeria/   generar_dataset.py, entrenar_arbol.py, traslados.csv
+  floreria/              backend Django (app "traslados")
+  app_floristeria/       app Flutter
+  docs/                  documentacion
+
+Que captura el usuario y que se calcula solo:
+  - El usuario elige: tipo de arreglo, flor principal, flor secundaria,
+    numero de tallos, florero de vidrio, agua y la DIRECCION del cliente.
+  - Se calculan solos: altura, ancho (aproximado), peso y valor
+    (segun flores y tallos), y distancia, zona, clima, temperatura y
+    hora de entrega (desde la direccion, entrega el mismo dia).
+  - La distancia se mide desde la ubicacion actual del celular (GPS).
+    Si no hay permiso de ubicacion, se usa la ubicacion de la floreria
+    configurada en floreria/floreria/settings.py (FLORERIA_UBICACION).
+
+IMPORTANTE: el servidor Django necesita INTERNET para calcular la ruta
+y el clima (usa OpenStreetMap/Nominatim, OSRM y Open-Meteo; son
+gratuitos y no piden clave).
+
+
+---------------------------------------------------------------------
+ 0. PREPARAR EL ENTORNO (solo la primera vez o en otra PC)
+---------------------------------------------------------------------
+cd proyecto-floristeria
+
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r floreria/requirements.txt
+
+(Si PowerShell bloquea Activate.ps1, ejecuta antes:)
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+
+---------------------------------------------------------------------
+ 1. DATASET Y MODELO (ya estan generados; solo para regenerar)
+---------------------------------------------------------------------
+cd dataset-floristeria
+python generar_dataset.py
+python entrenar_arbol.py --salida ../floreria/traslados/modelo/modelo_cuidado.joblib
+cd ..
+
+Resultado: traslados.csv (3000 filas) y modelo_cuidado.joblib.
+Si cambias el modelo, reinicia el servidor Django.
+
+
+---------------------------------------------------------------------
+ 2. BACKEND DJANGO  (TERMINAL 1, dejarla abierta)
+---------------------------------------------------------------------
+cd proyecto-floristeria
+.venv\Scripts\Activate.ps1
+cd floreria
+
+python manage.py migrate                (crea/actualiza las tablas)
+python manage.py loaddata arreglos
+python manage.py createsuperuser        (solo la primera vez)
+python manage.py test traslados         (opcional: 35 pruebas, sin internet)
+python manage.py runserver 0.0.0.0:8000
+
+Comprobar en el navegador:
+  Formulario web : http://127.0.0.1:8000/traslados/
+  Admin          : http://127.0.0.1:8000/admin/
+                   (Arreglos y Envios; los envios guardan la direccion)
+
+Ubicacion de la floreria (origen cuando no hay GPS):
+  editar floreria/floreria/settings.py > FLORERIA_UBICACION
+  (lat y lon; por defecto Centro de la Ciudad de Mexico).
+
+
+---------------------------------------------------------------------
+ 3. PROBAR LA API CON CURL  (TERMINAL 2, opcional)
+---------------------------------------------------------------------
+cd proyecto-floristeria\floreria
+
+Medidas automaticas (altura, ancho aprox., peso, valor):
+curl.exe "http://127.0.0.1:8000/traslados/api/estimar/?tipo_arreglo=ramo&flor_principal=girasol&flor_secundaria=hortensia&num_tallos=8&florero_vidrio=0&incluye_agua=0"
+
+Ruta y clima desde una direccion (sin origen = sale de la floreria):
+curl.exe -X POST http://127.0.0.1:8000/traslados/api/traslado/ -H "Content-Type: application/json" -d "{\"direccion\": \"Coyoacan, Ciudad de Mexico\"}"
+
+Recomendar con arreglo del catalogo + direccion (corregido por reglas):
+curl.exe -X POST http://127.0.0.1:8000/traslados/api/recomendar/ -H "Content-Type: application/json" -d "{\"arreglo_id\": 13, \"direccion\": \"Texcoco, Estado de Mexico\"}"
+
+Recomendar con los 15 campos escritos a mano (caso documentado):
+curl.exe -X POST http://127.0.0.1:8000/traslados/api/recomendar/ -H "Content-Type: application/json" --data "@arreglo.json"
+
+Catalogo / busqueda / detalle:
+curl.exe http://127.0.0.1:8000/traslados/api/arreglos/
+curl.exe "http://127.0.0.1:8000/traslados/api/arreglos/?q=hortensia"
+curl.exe http://127.0.0.1:8000/traslados/api/arreglos/8/
+
+Consultar por folio (cambia FOLIO por el que devolvio el POST):
+curl.exe http://127.0.0.1:8000/traslados/api/envios/FOLIO/
+
+NOTA: en PowerShell escribe curl.exe, no curl.
+
+
+---------------------------------------------------------------------
+ 4. APP FLUTTER  (TERMINAL 3)
+---------------------------------------------------------------------
+cd proyecto-floristeria\app_floristeria
+
+flutter pub get
+flutter analyze                 (opcional)
+flutter test                    (opcional: 9 pruebas)
+
+Abre un emulador de Android (Android Studio > Device Manager) o
+conecta tu celular con depuracion USB, y luego:
+
+flutter devices                 (ver dispositivos disponibles)
+flutter run                     (elige el dispositivo)
+
+Otras opciones:
+flutter run -d chrome           (version web; el navegador pide la ubicacion)
+flutter run -d windows          (escritorio; requiere Modo desarrollador)
+
+Si la app ya estaba instalada, desinstalala o haz "flutter clean"
+antes de correrla: se agregaron permisos de ubicacion.
+
+
+---------------------------------------------------------------------
+ 5. APUNTAR LA APP AL SERVIDOR Y DAR PERMISO DE UBICACION
+---------------------------------------------------------------------
+En la app: engrane (arriba a la derecha) > elegir URL >
+"Guardar y probar conexion".
+
+  Donde corre la app           URL
+  ---------------------------  --------------------------------
+  Emulador Android             http://10.0.2.2:8000  (por defecto)
+  Celular fisico (misma WiFi)  http://IP_DE_LA_PC:8000
+  Chrome / Windows             http://127.0.0.1:8000
+
+Para saber la IP de la PC:
+ipconfig        (buscar "Direccion IPv4"; ejemplo 192.168.1.74)
+
+Si el celular no conecta: permitir Python en el Firewall de Windows
+(red privada) y verificar que Django corre con 0.0.0.0:8000.
+
+Ubicacion (GPS):
+  - Al abrir el formulario la app pide permiso de ubicacion: aceptalo.
+  - En el EMULADOR la ubicacion es simulada: ponla en
+    Extended controls (...) > Location > buscar un lugar > Set location.
+  - Si se niega el permiso, el switch "Salir desde mi ubicacion actual"
+    muestra el aviso y se usa la ubicacion de la floreria.
+
+
+---------------------------------------------------------------------
+ 6. RECORRIDO DE PRUEBA
+---------------------------------------------------------------------
+A) Medidas automaticas
+   1. Toca "Arreglo personalizado" (boton verde).
+   2. Cambia la flor o el numero de tallos: la tarjeta "Medidas y valor"
+      se recalcula sola (altura, ancho aprox., peso y valor).
+
+B) Caso corregido por reglas (distancia)
+   1. En el catalogo busca "girasol" y abre
+      "Centro de Mesa Rustico Girasol".
+   2. Toca "Calcular nivel de cuidado".
+   3. Escribe la direccion:  Texcoco, Estado de Mexico
+   4. (Opcional) "Ver ruta y clima": muestra distancia (~37 km desde la
+      floreria), zona rural, clima, temperatura y hora de entrega.
+   5. Toca "Recomendar nivel de cuidado".
+      Debe salir FRAGIL con el aviso:
+      "El modelo preferia estandar; las reglas lo corrigieron"
+      (regla: distancia mayor a 25 km) y el FOLIO destacado.
+   6. Toca "Consultar este folio en el servidor".
+   7. Revisa el registro en:
+      http://127.0.0.1:8000/admin/traslados/envio/
+
+   Tambien se corrige siempre la "Corona Funebre Blanca" (mide 110 cm,
+   el maximo para estandar es 80 cm), a cualquier direccion.
+   OJO: la distancia depende de tu ubicacion actual; si sales de otra
+   ciudad, elige una direccion a mas de 25 km de donde estas.
+
+C) Sin correccion (contraste)
+   "Ramo Clasico de 12 Rosas Rojas" a una direccion cercana
+   (p. ej. Palacio de Bellas Artes, Ciudad de Mexico) sale ESTANDAR.
+
+
+---------------------------------------------------------------------
+ 7. PROBLEMAS COMUNES
+---------------------------------------------------------------------
+- "no encontre la direccion": escribe calle, numero, colonia y ciudad.
+- "no se pudo consultar el mapa o el clima" (error 503):
+  el servidor Django no tiene internet o el servicio esta caido.
+- La app dice "El servidor tardo mas de 10 s" (o 20 s al recomendar):
+  Django no esta corriendo, la URL de Ajustes es incorrecta o el
+  internet del servidor es lento.
+- "No hay conexion con ...":
+  revisar IP, WiFi y Firewall; usar runserver 0.0.0.0:8000.
+- La distancia sale enorme en el emulador: su GPS simulado esta en
+  California; cambia la ubicacion (seccion 5) o apaga el switch de
+  "Salir desde mi ubicacion actual" para usar la floreria.
+- "No encuentro modelo_cuidado.joblib" (error 503):
+  ejecutar el paso 1 (entrenar_arbol.py con --salida).
+- Cambiaste el modelo y no se refleja:
+  reiniciar runserver (el modelo se guarda en cache con lru_cache).
+- Puerto 8000 ocupado:
+  usar otro, p. ej. runserver 0.0.0.0:8001, y cambiar la URL en la app.
+
+
+---------------------------------------------------------------------
+ 8. DOCUMENTACION Y CAPTURAS
+---------------------------------------------------------------------
+docs/analisis_patrones.md   patrones de diseno (backend y Flutter)
+docs/caso_correccion.md     caso real: modelo "estandar" -> reglas "fragil"
+docs/comparacion.md         comparacion con el proyecto de clase
+docs/capturas.md            lista de capturas que debes tomar
+floreria/README.md          README del backend
+=====================================================================
+
+
+=====================================================================
+ PROYECTO 2 - ASISTENTE DEL COMPRADOR (chat)
+=====================================================================
+
+---------------------------------------------------------------------
+ 9. ENTRENAR EL ASISTENTE (ya esta entrenado; solo para regenerar)
+---------------------------------------------------------------------
+cd proyecto-floristeria\dataset-floristeria\asistente
+python entrenar_asistente.py
+
+Imprime la exactitud del clasificador de intenciones y la
+recuperacion top-1 del corpus, y guarda:
+  floreria\traslados\modelo\modelo_asistente.joblib
+  floreria\traslados\modelo\corpus_asistente.joblib
+Metricas en: dataset-floristeria\asistente\metricas_asistente.txt
+Despues de reentrenar, reinicia runserver.
+
+Para mejorar el bot: agrega frases a preguntas_comprador.csv
+(texto,intencion) o secciones "## ..." a los .md de corpus\,
+y vuelve a entrenar.
+
+
+---------------------------------------------------------------------
+ 10. MIGRAR (una sola vez, por la tabla nueva del asistente)
+---------------------------------------------------------------------
+cd proyecto-floristeria\floreria
+python manage.py migrate
+
+
+---------------------------------------------------------------------
+ 11. PROBAR EL ASISTENTE CON CURL (opcional)
+---------------------------------------------------------------------
+cd proyecto-floristeria\floreria
+
+curl.exe -X POST http://127.0.0.1:8000/traslados/api/asistente/ -H "Content-Type: application/json" -d "{\"mensaje\": \"hola\"}"
+curl.exe -X POST http://127.0.0.1:8000/traslados/api/asistente/ -H "Content-Type: application/json" -d "{\"mensaje\": \"donde esta mi pedido B326E069\"}"
+curl.exe -X POST http://127.0.0.1:8000/traslados/api/asistente/ -H "Content-Type: application/json" -d "{\"mensaje\": \"por que salio fragil\", \"folio_contexto\": \"B326E069\"}"
+curl.exe -X POST http://127.0.0.1:8000/traslados/api/asistente/ -H "Content-Type: application/json" -d "{\"mensaje\": \"tienen orquideas\"}"
+curl.exe -X POST http://127.0.0.1:8000/traslados/api/asistente/ -H "Content-Type: application/json" -d "{\"mensaje\": \"cuanto cuesta el envio fragil\"}"
+curl.exe -X POST http://127.0.0.1:8000/traslados/api/asistente/ -H "Content-Type: application/json" -d "{\"mensaje\": \"receta de pastel\"}"
+
+(Usa un folio que exista en tu base; B326E069 es el del caso documentado.)
+
+
+---------------------------------------------------------------------
+ 12. EL CHAT EN LA APP
+---------------------------------------------------------------------
+Pestana ASISTENTE (barra inferior). Prueba:
+  hola
+  donde esta mi pedido <TU FOLIO>    -> tarjeta del envio + VER SEGUIMIENTO
+  por que salio fragil?             -> usa el folio anterior
+  tienen orquideas de menos de 2000 -> tarjetas del catalogo
+  cuanto cuesta el envio fragil     -> respuesta con su fuente
+  mi ramo con florero va fragil?    -> NO decide: abre el recomendador
+  receta de pastel                  -> fuera de tema
+Bitacora: http://127.0.0.1:8000/admin/traslados/consultaasistente/
+Capturas a tomar: docs\proyecto2\capturas_proyecto2.md
+
+
+---------------------------------------------------------------------
+ 13. NIVEL "ESPECIAL" (tercera recomendacion)
+---------------------------------------------------------------------
+Niveles: estandar (moto) < fragil (camioneta, +$80)
+         < especial (camioneta dedicada, anclajes, entrega en mano, +$180)
+
+Si regeneraste el dataset o el modelo, vuelve a entrenar:
+cd proyecto-floristeria\dataset-floristeria
+python generar_dataset.py
+python entrenar_arbol.py --salida ../floreria/traslados/modelo/modelo_cuidado.joblib
+
+Migrar (una vez, por la nueva opcion de nivel):
+cd proyecto-floristeria\floreria
+python manage.py migrate
+
+Recorrido en la app:
+  Catalogo > "Arreglo Alto de Rosas en Jarron" > Programar envio >
+  direccion a menos de 25 km > Recomendar.
+  Debe salir ESPECIAL (azul) con el aviso: el modelo preferia fragil;
+  regla: jarron de vidrio de mas de 85 cm.
+  La "Corona Funebre Blanca" sale especial directamente por el modelo.
+
+
+---------------------------------------------------------------------
+ 14. ORIGEN EN TIEMPO REAL Y COMO OBTENER CADA NIVEL
+---------------------------------------------------------------------
+El origen del traslado es tu ubicacion EN TIEMPO REAL:
+  1) GPS del celular o del navegador, seguido en vivo mientras llenas
+     el envio (punto verde "SALE DE TU UBICACION EN TIEMPO REAL");
+  2) sin permiso de GPS: ubicacion aproximada de tu conexion (por IP);
+  3) sin internet para eso: ubicacion fija de respaldo (settings.py).
+Las distancias de abajo se miden DESDE DONDE ESTES.
+
+ESTANDAR (moto, $0)
+  Catalogo > "Ramo Clasico de 12 Rosas Rojas" > Programar envio
+  Direccion a MENOS de 8 km de ti, sin calor fuerte.
+
+FRAGIL (camioneta con clima, +$80) - cualquiera de estas:
+  a) "Florero de Tulipanes Holandeses" a menos de 8 km (lo elige el modelo).
+  b) Disena tu arreglo: ramo de rosas, 12 tallos, PRESENTACION: Florero
+     de vidrio; direccion cercana (estandar se descarta por el vidrio).
+  c) "Ramo Clasico de 12 Rosas Rojas" a una direccion de 26 a 60 km.
+  d) "Ramo Girasol y Hortensia" a mas de 10 km un dia de mas de 30 C.
+
+ESPECIAL (camioneta dedicada, +$180) - cualquiera de estas:
+  a) "Corona Funebre Blanca" a cualquier direccion (lo elige el modelo).
+  b) "Arreglo Alto de Rosas en Jarron" cerca (regla: jarron > 85 cm).
+  c) Cualquier arreglo a una direccion a MAS de 60 km de ti.
+
+Para ver los TRES a la vez: en la pantalla de resultado, la seccion
+"Ranking de probabilidades" muestra el porcentaje que el modelo dio a
+estandar, fragil y especial, y cuales descartaron las reglas.

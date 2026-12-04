@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nivel de cuidado en traslado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #ffffff;
+      --tarjeta: #ffffff;
+      --texto: #1c1c1c;
+      --muted: #6e6e6e;
+      --borde: #dcdcdc;
+      --accento: #1c1c1c;
+      --accento-suave: #f6f6f6;
+      --oro: #9a9a9a;
+      --niebla: #efefef;
+      --aviso: #8a4500;
+      --aviso-suave: #fff4e8;
+      --error: #9b1c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.45;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+    h1 { margin: 0 0 0.35rem; font-size: 2rem; color: #fff; line-height: 1.15; }
+    .portada {
+      background: linear-gradient(135deg, #c9506e, #8e2748);
+      color: #fff;
+      padding: 2.2rem 1.25rem 2.6rem;
+      border-radius: 0 0 32px 32px;
+    }
+    .portada .interior { max-width: 960px; margin: 0 auto; }
+    .portada .marca { font-family: Georgia, serif; font-size: 1.1rem; margin-bottom: 0.9rem; }
+    .portada .intro { color: #ffe3ea; margin: 0; }
+    main { padding-top: 1.5rem; }
+    .intro { color: var(--muted); margin: 0 0 1.5rem; max-width: 46rem; }
+    form { border-radius: 22px; }
+    input, select { border-radius: 12px; }
+    #resultado { border-radius: 22px; }
+    .proceso li { border-radius: 14px; }
+    .barra .lleno { background: var(--accento); }
+    button.primario, button.secundario { border-radius: 12px; }
+    button.secundario { background: #f7d9e0; color: #5a1228; }
+    .aviso { background: #fff4e5; border-left-color: #e65100; }
+    form {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem 1rem;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    input, select {
+      font: inherit;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--borde);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .ancho-completo { grid-column: 1 / -1; }
+    .acciones {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-top: 0.4rem;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      padding: 0.65rem 1.1rem;
+      cursor: pointer;
+    }
+    button.primario { background: var(--accento); color: #fff; }
+    button.secundario { background: #e8eef3; color: var(--texto); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #resultado {
+      margin-top: 1.25rem;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      display: none;
+    }
+    #resultado.visible { display: block; }
+    #resultado.error { border-color: #e2b4b4; background: #fff5f5; }
+    #resultado h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+    #resultado .nivel {
+      display: inline-block;
+      background: var(--accento-suave);
+      color: var(--accento);
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 0.85rem;
+    }
+    .aviso {
+      margin: 0.75rem 0;
+      padding: 0.7rem 0.85rem;
+      background: var(--aviso-suave);
+      border-left: 3px solid var(--aviso);
+      border-radius: 4px;
+      color: #5c3a00;
+      font-size: 0.92rem;
+    }
+    .proceso { margin: 1rem 0 0; padding: 0; list-style: none; }
+    .proceso li {
+      position: relative;
+      padding: 0.85rem 0.85rem 0.85rem 3rem;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      margin-bottom: 0.55rem;
+      background: #fafbfc;
+    }
+    .proceso .num {
+      position: absolute;
+      left: 0.75rem;
+      top: 0.85rem;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      background: var(--accento);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .proceso h3 { margin: 0 0 0.25rem; font-size: 0.98rem; }
+    .proceso p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .barras { margin-top: 0.65rem; }
+    .barra {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr 3.2rem;
+      gap: 0.45rem;
+      align-items: center;
+      margin: 0.28rem 0;
+      font-size: 0.85rem;
+    }
+    .barra .pista {
+      height: 0.55rem;
+      background: #e4e9ee;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .barra .lleno {
+      height: 100%;
+      background: var(--accento);
+      border-radius: 999px;
+    }
+    .barra.descartada .lleno { background: #b0b8c0; }
+    .barra.descartada span:first-child { text-decoration: line-through; color: var(--muted); }
+    .descartados { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.88rem; }
+    #resultado pre {
+      margin: 0.85rem 0 0;
+      padding: 0.75rem;
+      background: #f0f3f6;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+    }
+    .nota { color: var(--muted); font-size: 0.88rem; margin-top: 1rem; }
+    code { background: #e8eef3; padding: 0.1rem 0.3rem; border-radius: 4px; }
+    #resultado .nivel.fragil { background: #fde8e8; color: var(--error); }
+    .folio {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: var(--texto);
+      color: #fff;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+    @media (max-width: 640px) {
+      form { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <style>
+    .medidas {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    .medida {
+      background: var(--accento-suave);
+      border-radius: 14px;
+      padding: 0.6rem 0.75rem;
+    }
+    .medida span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .medida strong { font-size: 1.15rem; font-family: Georgia, serif; }
+    .seccion {
+      grid-column: 1 / -1;
+      margin: 0.6rem 0 0;
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+    }
+    .ayuda { grid-column: 1 / -1; color: var(--muted); font-size: 0.85rem; margin: -0.3rem 0 0; }
+    .check { flex-direction: row; align-items: center; gap: 0.5rem; font-weight: 500; }
+    .traslado {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+    @media (max-width: 640px) {
+      .medidas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* ---- Estilo boutique editorial: monocromático, PT Serif, esquinas rectas ---- */
+    body { font-family: "PT Serif", Georgia, "Times New Roman", serif; line-height: 1.65; background: #fff; }
+    h1, h2, h3, .seccion, .logo, nav a, button, .anuncio, .medida span, label {
+      font-family: "PT Serif", Georgia, serif;
+    }
+    h1, h2, h3, .seccion {
+      font-weight: 400; text-transform: uppercase; letter-spacing: 0.18em; color: var(--texto);
+    }
+    .anuncio {
+      background: #1c1c1c; color: #fff; text-align: center; font-size: 11px;
+      letter-spacing: 0.18em; text-transform: uppercase; padding: 9px 16px;
+    }
+    .encabezado { text-align: center; padding: 28px 16px 0; border-bottom: 1px solid var(--borde); }
+    .logo {
+      font-size: 30px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1;
+    }
+    .logo small {
+      display: block; font-size: 10px; letter-spacing: 0.35em; color: var(--muted); margin-top: 8px;
+    }
+    nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 28px; padding: 22px 0 16px; }
+    nav a {
+      color: var(--texto); text-decoration: none; font-size: 12px;
+      letter-spacing: 0.18em; text-transform: uppercase; padding-bottom: 4px;
+      border-bottom: 1px solid transparent;
+    }
+    nav a:hover, nav a:first-child { border-bottom-color: var(--texto); }
+    .portada { background: var(--niebla); text-align: center; padding: 48px 20px 44px; }
+    .portada h1 { font-size: clamp(20px, 3vw, 26px); margin: 0 0 14px; color: var(--texto); }
+    .portada .intro { max-width: 40rem; margin: 0 auto; color: var(--muted); font-style: italic; }
+    main { max-width: 960px; padding-top: 2.5rem; }
+    form, #resultado {
+      border-radius: 0; border: 1px solid var(--borde); box-shadow: none; padding: 2rem;
+    }
+    label { font-weight: 400; font-size: 14px; color: var(--texto); }
+    input, select {
+      border-radius: 0; border: 1px solid var(--borde); padding: 0.8rem 0.9rem; color: var(--texto);
+      font-family: "PT Serif", Georgia, serif;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--texto); }
+    .seccion { font-size: 17px; margin: 1.2rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--borde); }
+    .medida { background: var(--accento-suave); border-radius: 0; padding: 0.8rem 0.9rem; }
+    .medida span { text-transform: uppercase; letter-spacing: 0.16em; font-size: 10px; color: var(--muted); }
+    .medida strong { font-family: "PT Serif", Georgia, serif; font-weight: 400; font-size: 1.1rem; }
+    .ayuda { font-style: italic; }
+    button.primario, button.secundario {
+      border-radius: 0; text-transform: uppercase; letter-spacing: 0.18em; font-size: 13px;
+      font-weight: 400; padding: 0.95rem 2.2rem;
+    }
+    button.primario { background: #1c1c1c; color: #fff; width: 100%; }
+    button.primario:hover { background: #000; }
+    #resultado h2 { font-size: 16px; margin-top: 1.4rem; }
+    #resultado .nivel {
+      border-radius: 0; background: #3d6b45; color: #fff; letter-spacing: 0.18em; padding: 0.35rem 0.9rem;
+    }
+    #resultado .nivel.fragil { background: #9e2a2b; color: #fff; }
+    #resultado .nivel.especial { background: #2e3c5a; color: #fff; }
+    .folio {
+      border-radius: 0; background: #1c1c1c; color: #fff; letter-spacing: 0.3em;
+      padding: 0.45rem 0.9rem; font-family: "PT Serif", Georgia, serif; font-weight: 400;
+    }
+    .aviso {
+      border-radius: 0; background: var(--accento-suave); border-left: 2px solid #1c1c1c;
+      color: var(--texto); font-style: italic;
+    }
+    .proceso li { border-radius: 0; background: #fff; border-color: var(--borde); }
+    .proceso .num { border-radius: 0; background: #1c1c1c; }
+    .proceso h3 { font-size: 13px; }
+    .barra .pista { border-radius: 0; height: 4px; }
+    .barra .lleno { border-radius: 0; background: #1c1c1c; }
+    code { background: var(--accento-suave); color: var(--texto); border-radius: 0; }
+    .nota { font-style: italic; text-align: center; }
+  </style>
+  <div class="anuncio">Entregas el mismo día · Cuidado a la medida de cada flor</div>
+  <header class="encabezado">
+    <div class="logo">Floristería<small>Traslados</small></div>
+    <nav><a href="/traslados/">Recomendar</a><a href="/admin/traslados/arreglo/">Catálogo</a><a href="/admin/traslados/envio/">Envíos</a></nav>
+  </header>
+  <section class="portada">
+    <h1>Nivel de cuidado en traslado</h1>
+    <p class="intro">
+      Elige un arreglo del catálogo (o arma uno) y escribe la dirección del
+      cliente. Altura, ancho, peso y valor se calculan con las flores; la
+      distancia, la zona, el clima y la hora salen de la dirección. El modelo
+      sugiere, las reglas descartan lo riesgoso y cada envío queda con un folio.
+    </p>
+  </section>
+  <main>
+    <form id="form-arreglo">
+      <label>Modelo
+        <select name="modelo" id="modelo">
+          {% for m in modelos %}
+          <option value="{{ m.id }}" {% if not m.listo %}disabled{% endif %}
+            {% if m.id == "arbol" %}selected{% endif %}>
+            {{ m.nombre }}{% if not m.listo %} (aún no entrenado){% endif %}
+          </option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Arreglo del catálogo
+        <select name="arreglo_id" id="arreglo_id">
+          <option value="">— armar uno personalizado —</option>
+          {% for a in arreglos %}
+          <option value="{{ a.id }}"
+            data-tipo="{{ a.tipo_arreglo }}" data-principal="{{ a.flor_principal }}"
+            data-secundaria="{{ a.flor_secundaria }}" data-tallos="{{ a.num_tallos }}"
+            data-altura="{{ a.altura_cm }}" data-ancho="{{ a.ancho_cm }}"
+            data-peso="{{ a.peso_kg }}" data-vidrio="{{ a.florero_vidrio|yesno:'1,0' }}"
+            data-agua="{{ a.incluye_agua|yesno:'1,0' }}" data-precio="{{ a.precio_mxn }}">
+            {{ a.nombre }}
+          </option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <h2 class="seccion">El arreglo</h2>
+      <label>Tipo de arreglo
+        <select name="tipo_arreglo">
+          {% for o in opciones.tipo_arreglo %}<option value="{{ o }}">{{ o }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Número de tallos
+        <input name="num_tallos" type="number" min="1" step="1" value="12" required>
+      </label>
+      <label>Flor principal
+        <select name="flor_principal">
+          {% for o in opciones.flor_principal %}<option value="{{ o }}">{{ o }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Flor secundaria
+        <select name="flor_secundaria">
+          {% for o in opciones.flor_secundaria %}<option value="{{ o }}">{{ o }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="florero_vidrio"> Florero de vidrio</label>
+      <label class="check"><input type="checkbox" name="incluye_agua"> Incluye agua</label>
+
+      <div class="medidas" aria-live="polite">
+        <div class="medida"><span>Altura</span><strong id="m-altura">—</strong></div>
+        <div class="medida"><span>Ancho (aprox.)</span><strong id="m-ancho">—</strong></div>
+        <div class="medida"><span>Peso</span><strong id="m-peso">—</strong></div>
+        <div class="medida"><span>Valor</span><strong id="m-valor">—</strong></div>
+      </div>
+      <p class="ayuda" id="m-fuente">Se calculan solas con la flor, los tallos, el florero y el agua.</p>
+
+      <h2 class="seccion">El traslado</h2>
+      <label class="ancho-completo">Dirección del cliente
+        <input name="direccion" type="text" required
+          placeholder="Calle y número, colonia, ciudad (p. ej. Av. Juárez 50, Centro, Ciudad de México)">
+      </label>
+      <p class="ayuda" id="gps-estado">Sale desde tu ubicación en tiempo real…</p>
+
+      <div class="acciones">
+        <button type="submit" class="primario" id="btn-enviar">Recomendar nivel</button>
+      </div>
+    </form>
+
+    <div id="resultado" aria-live="polite"></div>
+    <p class="nota">
+      API: <code>GET /traslados/api/estimar/</code>,
+      <code>POST /traslados/api/traslado/</code> y
+      <code>POST /traslados/api/recomendar/</code> (acepta los 15 campos o
+      composición + <code>"direccion"</code> + <code>"origen"</code> opcional).
+      Consulta: <code>GET /traslados/api/envios/&lt;folio&gt;/</code>.
+    </p>
+  </main>
+
+  <script>
+    const form = document.getElementById("form-arreglo");
+    const resultado = document.getElementById("resultado");
+    const btnEnviar = document.getElementById("btn-enviar");
+    const gpsEstado = document.getElementById("gps-estado");
+    let origen = null;          // {lat, lon} del navegador, si lo permite
+    let medidasCatalogo = null; // medidas del arreglo elegido, si no se modificó
+
+    function composicion() {
+      return {
+        tipo_arreglo: form.tipo_arreglo.value,
+        flor_principal: form.flor_principal.value,
+        flor_secundaria: form.flor_secundaria.value,
+        num_tallos: Number(form.num_tallos.value),
+        florero_vidrio: form.florero_vidrio.checked ? 1 : 0,
+        incluye_agua: form.incluye_agua.checked ? 1 : 0,
+      };
+    }
+
+    function pintarMedidas(m, fuente) {
+      document.getElementById("m-altura").textContent = m.altura_cm + " cm";
+      document.getElementById("m-ancho").textContent = "≈ " + m.ancho_cm + " cm";
+      document.getElementById("m-peso").textContent = m.peso_kg + " kg";
+      document.getElementById("m-valor").textContent = "$" + Math.round(m.valor_mxn);
+      document.getElementById("m-fuente").textContent = fuente;
+    }
+
+    let esperaMedidas = null;
+    function recalcular() {
+      clearTimeout(esperaMedidas);
+      esperaMedidas = setTimeout(async () => {
+        const c = composicion();
+        if (!(c.num_tallos >= 1)) return;
+        try {
+          const r = await fetch("/traslados/api/estimar/?" + new URLSearchParams(c));
+          const cuerpo = await r.json();
+          if (r.ok) pintarMedidas(cuerpo, "Calculadas con la flor, los tallos, el florero y el agua.");
+        } catch (e) { /* se reintenta en el siguiente cambio */ }
+      }, 250);
+    }
+
+    // Cualquier cambio en la composición la vuelve "personalizada".
+    ["tipo_arreglo", "flor_principal", "flor_secundaria", "num_tallos",
+     "florero_vidrio", "incluye_agua"].forEach((campo) => {
+      form[campo].addEventListener("input", () => { medidasCatalogo = null; recalcular(); });
+      form[campo].addEventListener("change", () => { medidasCatalogo = null; recalcular(); });
+    });
+
+    // Elegir un arreglo del catálogo precarga su composición y sus medidas reales.
+    document.getElementById("arreglo_id").addEventListener("change", (evento) => {
+      const op = evento.target.selectedOptions[0];
+      if (!op.value) { medidasCatalogo = null; recalcular(); return; }
+      form.tipo_arreglo.value = op.dataset.tipo;
+      form.flor_principal.value = op.dataset.principal;
+      form.flor_secundaria.value = op.dataset.secundaria;
+      form.num_tallos.value = op.dataset.tallos;
+      form.florero_vidrio.checked = op.dataset.vidrio === "1";
+      form.incluye_agua.checked = op.dataset.agua === "1";
+      medidasCatalogo = {
+        altura_cm: Number(op.dataset.altura), ancho_cm: Number(op.dataset.ancho),
+        peso_kg: Number(op.dataset.peso), valor_mxn: Number(op.dataset.precio),
+      };
+      pintarMedidas(medidasCatalogo, "Medidas y precio del catálogo. Si cambias algo, se recalculan.");
+    });
+
+    // Origen = ubicación en tiempo real: watchPosition actualiza `origen`
+    // cada vez que el navegador reporta una posición nueva.
+    function pedirUbicacion() {
+      origen = null;
+      if (!navigator.geolocation) {
+        gpsEstado.textContent =
+          "Este navegador no da ubicación; se usará tu ubicación aproximada por internet.";
+        return;
+      }
+      gpsEstado.textContent = "Obteniendo tu ubicación en tiempo real…";
+      navigator.geolocation.watchPosition(
+        (pos) => {
+          origen = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+          const hora = new Date().toLocaleTimeString("es-MX");
+          gpsEstado.textContent =
+            "Sale de tu ubicación en tiempo real (" + origen.lat.toFixed(4) + ", " +
+            origen.lon.toFixed(4) + ") · actualizada " + hora + ".";
+        },
+        () => {
+          if (!origen) {
+            gpsEstado.textContent =
+              "No se obtuvo tu ubicación GPS; se usará tu ubicación aproximada por internet.";
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 },
+      );
+    }
+
+    function leerSolicitud() {
+      const datos = { modelo: form.modelo.value, direccion: form.direccion.value.trim() };
+      if (form.arreglo_id.value) datos.arreglo_id = Number(form.arreglo_id.value);
+      // Con arreglo del catálogo sin cambios basta el id; si no, la composición.
+      if (!medidasCatalogo) Object.assign(datos, composicion());
+      if (origen) datos.origen = origen;
+      return datos;
+    }
+
+    function barras(ranking, descartados) {
+      const fuera = new Set((descartados || []).map((d) => d.nivel));
+      return '<div class="barras">' + ranking.map((item) => {
+        const pct = Math.round(item.confianza * 100);
+        const clase = fuera.has(item.nivel) ? "barra descartada" : "barra";
+        return (
+          '<div class="' + clase + '">' +
+            "<span>" + item.nivel + "</span>" +
+            '<div class="pista"><div class="lleno" style="width:' + pct + '%"></div></div>' +
+            "<span>" + pct + "%</span>" +
+          "</div>"
+        );
+      }).join("") + "</div>";
+    }
+
+    function htmlProceso(cuerpo) {
+      return '<ol class="proceso">' + (cuerpo.proceso || []).map((paso) => {
+        let extra = "";
+        if (paso.ranking) extra += barras(paso.ranking, cuerpo.descartados);
+        if (paso.descartados && paso.descartados.length) {
+          extra += '<ul class="descartados">' + paso.descartados.map((d) =>
+            "<li><strong>" + d.nivel + "</strong> (" + Math.round(d.confianza * 100) +
+            "%): " + d.razon + "</li>"
+          ).join("") + "</ul>";
+        }
+        return (
+          "<li><span class=\"num\">" + paso.paso + "</span>" +
+          "<h3>" + paso.titulo + "</h3>" +
+          "<p>" + paso.detalle + "</p>" + extra + "</li>"
+        );
+      }).join("") + "</ol>";
+    }
+
+    function escapar(texto) {
+      const div = document.createElement("div");
+      div.textContent = texto;
+      return div.innerHTML;
+    }
+
+    function htmlTraslado(cuerpo) {
+      const t = cuerpo.traslado;
+      const e = cuerpo.entradas;
+      const dato = (titulo, valor) =>
+        '<div class="medida"><span>' + titulo + "</span><strong>" + valor + "</strong></div>";
+      return (
+        (t ? "<p>Destino: " + escapar(t.direccion_encontrada) + "<br>Origen: " +
+             escapar(t.origen.descripcion) + "</p>" : "") +
+        '<div class="traslado">' +
+          dato("Distancia", e.distancia_km + " km") +
+          dato("Zona", e.zona_destino) +
+          dato("Clima", e.clima + ", " + e.temperatura_c + " °C") +
+          dato("Entrega hoy", e.hora_entrega + ":00 h") +
+        "</div>" +
+        (t ? '<p class="ayuda">Distancia: ' + t.metodo_distancia + ".</p>" : "")
+      );
+    }
+
+    function mostrar(ok, titulo, cuerpo) {
+      resultado.className = "visible" + (ok ? "" : " error");
+      if (!ok) {
+        resultado.innerHTML =
+          "<h2>" + titulo + "</h2><p>" +
+          escapar(cuerpo.error || JSON.stringify(cuerpo)) +
+          "</p><pre>" + escapar(JSON.stringify(cuerpo, null, 2)) + "</pre>";
+        return;
+      }
+
+      const aviso = cuerpo.corregido_por_reglas
+        ? '<div class="aviso">El modelo prefería <strong>' +
+          cuerpo.preferido_por_modelo +
+          "</strong>, pero las reglas lo corrigieron: " +
+          (cuerpo.descartados[0] ? cuerpo.descartados[0].razon : "") +
+          ". Eso es el patrón: el modelo sugiere, las reglas deciden.</div>"
+        : "";
+
+      const plan = cuerpo.plan;
+      resultado.innerHTML =
+        "<h2>" + titulo + "</h2>" +
+        '<p>Folio: <span class="folio">' + cuerpo.folio + "</span></p>" +
+        "<p>Modelo usado: <strong>" + cuerpo.modelo_nombre + "</strong></p>" +
+        '<p>Nivel final: <span class="nivel ' + cuerpo.nivel + '">' + cuerpo.nivel + "</span></p>" +
+        "<p>" + cuerpo.motivo + "</p>" +
+        aviso +
+        "<h2>Ruta y clima</h2>" + htmlTraslado(cuerpo) +
+        (plan
+          ? "<p>Plan: <strong>" + plan.minutos + " min</strong> en " + plan.vehiculo +
+            " — " + plan.empaque + " — costo extra $" + plan.costo_extra_mxn +
+            " MXN. " + plan.indicacion + ".</p>"
+          : "") +
+        "<h2>Proceso</h2>" +
+        htmlProceso(cuerpo) +
+        "<details><summary>JSON completo</summary><pre>" +
+        escapar(JSON.stringify(cuerpo, null, 2)) + "</pre></details>";
+    }
+
+    form.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = "Calculando ruta, clima y nivel…";
+      try {
+        const respuesta = await fetch("/traslados/api/recomendar/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(leerSolicitud()),
+        });
+        const cuerpo = await respuesta.json();
+        if (!respuesta.ok) {
+          mostrar(false, "Error " + respuesta.status, cuerpo);
+        } else {
+          mostrar(true, "Sugerencia", cuerpo);
+        }
+      } catch (error) {
+        mostrar(false, "No se pudo llamar al servidor", { error: String(error) });
+      } finally {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = "Recomendar nivel";
+      }
+    });
+
+    recalcular();
+    pedirUbicacion();
+  </script>
+</body>
+</html>

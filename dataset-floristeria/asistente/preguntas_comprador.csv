@@ -1,0 +1,345 @@
+texto,intencion
+hola,saludo
+hola buenas,saludo
+buenas tardes,saludo
+buenos dias,saludo
+buenas noches,saludo
+que tal,saludo
+hey,saludo
+holi,saludo
+hola que onda,saludo
+hola necesito ayuda,saludo
+hola me puedes ayudar,saludo
+buen dia,saludo
+saludos,saludo
+hola asistente,saludo
+que hay,saludo
+hola floreria,saludo
+ola,saludo
+hola como estas,saludo
+buenas,saludo
+hola quiero informacion,saludo
+alguien me atiende,saludo
+hola hay alguien,saludo
+gracias,agradecimiento
+muchas gracias,agradecimiento
+mil gracias,agradecimiento
+gracias por la ayuda,agradecimiento
+perfecto gracias,agradecimiento
+ok gracias,agradecimiento
+excelente muchas gracias,agradecimiento
+te agradezco,agradecimiento
+genial gracias,agradecimiento
+listo gracias,agradecimiento
+eso era todo gracias,agradecimiento
+muy amable,agradecimiento
+gracias adios,agradecimiento
+hasta luego,agradecimiento
+bye,agradecimiento
+nos vemos gracias,agradecimiento
+ya quedo gracias,agradecimiento
+super gracias,agradecimiento
+gracias por tu tiempo,agradecimiento
+vale gracias,agradecimiento
+donde esta mi pedido 3B8416A3,rastreo_folio
+rastrear folio B326E069,rastreo_folio
+como va mi envio FAB6B42B,rastreo_folio
+quiero ver mi pedido,rastreo_folio
+y mi folio?,rastreo_folio
+estado del envio 7F012F25,rastreo_folio
+mi folio es C7FBB4CE,rastreo_folio
+ya salio mi arreglo?,rastreo_folio
+cuando llega mi pedido,rastreo_folio
+consulta del folio 299D2569,rastreo_folio
+rastrear mi envio,rastreo_folio
+donde va mi ramo,rastreo_folio
+quiero saber de mi pedido EBCE6C2E,rastreo_folio
+tengo el folio F3617909 me dices como va,rastreo_folio
+como se encuentra mi envio,rastreo_folio
+ya va en camino mi arreglo,rastreo_folio
+seguimiento de pedido,rastreo_folio
+busca el folio A5F76B88,rastreo_folio
+info del envio 3b8416a3,rastreo_folio
+que paso con mi pedido,rastreo_folio
+mi pedido no ha llegado,rastreo_folio
+quiero rastrear,rastreo_folio
+ver estado de mi folio,rastreo_folio
+en cuanto tiempo llega mi envio C7FBB4CE,rastreo_folio
+datos de mi pedido B326E069,rastreo_folio
+mi orden FAB6B42B,rastreo_folio
+por que mi pedido salio fragil,pregunta_nivel
+por que me pusieron fragil,pregunta_nivel
+por que el folio B326E069 es fragil,pregunta_nivel
+por que salio estandar,pregunta_nivel
+que significa nivel fragil,pregunta_nivel
+que quiere decir estandar,pregunta_nivel
+por que me cobran 80 pesos extra,pregunta_nivel
+por que mi arreglo va en camioneta,pregunta_nivel
+por que lo mandan en moto,pregunta_nivel
+por que el modelo cambio de opinion,pregunta_nivel
+que regla se aplico a mi envio,pregunta_nivel
+por que las reglas corrigieron mi pedido 3B8416A3,pregunta_nivel
+explicame por que fragil,pregunta_nivel
+por que me salio ese nivel de cuidado,pregunta_nivel
+que diferencia hay entre fragil y estandar,pregunta_nivel
+porque fragil si es un ramo chico,pregunta_nivel
+por que no puede ir estandar,pregunta_nivel
+que es el nivel de cuidado,pregunta_nivel
+por que tiene costo extra mi envio FAB6B42B,pregunta_nivel
+de donde salio la recomendacion de mi pedido,pregunta_nivel
+por que se descarto estandar,pregunta_nivel
+que significa que las reglas lo corrigieron,pregunta_nivel
+por que el traslado es cuidadoso,pregunta_nivel
+como decidieron el nivel de mi folio C7FBB4CE,pregunta_nivel
+que nivel necesita un ramo de tulipanes con florero,recomendar_cuidado
+como viajaria un arreglo de orquideas,recomendar_cuidado
+mi arreglo es fragil o estandar?,recomendar_cuidado
+recomiendame como enviar mis rosas,recomendar_cuidado
+quiero mandar un centro de mesa a 30 km que cuidado necesita,recomendar_cuidado
+cuanto cuidado necesita una corona,recomendar_cuidado
+que nivel le pondrian a una caja de rosas,recomendar_cuidado
+calcula el cuidado para mi arreglo,recomendar_cuidado
+quiero programar un envio,recomendar_cuidado
+quiero enviar flores a otra ciudad,recomendar_cuidado
+como mando un florero con agua,recomendar_cuidado
+decide el nivel de cuidado de mi ramo,recomendar_cuidado
+mi ramo de girasoles va fragil?,recomendar_cuidado
+quiero hacer un pedido,recomendar_cuidado
+quiero enviar un arreglo hoy,recomendar_cuidado
+dime si mi arreglo con hortensia necesita camioneta,recomendar_cuidado
+puedo mandar una maceta en moto?,recomendar_cuidado
+que me recomiendas para enviar lilium con calor,recomendar_cuidado
+necesito saber como se transportaria mi pedido,recomendar_cuidado
+cotiza el traslado de mi arreglo,recomendar_cuidado
+quiero que me recomienden el envio,recomendar_cuidado
+mandar un ramo a la periferia que necesito,recomendar_cuidado
+si mi florero es de vidrio como lo envian,recomendar_cuidado
+mi arreglo pesa 6 kilos como viajaria,recomendar_cuidado
+tienen orquideas,buscar_producto
+que arreglos tienen,buscar_producto
+busco un ramo de rosas,buscar_producto
+quiero algo barato para regalo,buscar_producto
+tienen girasoles?,buscar_producto
+que tienen con hortensia,buscar_producto
+muestrame el catalogo,buscar_producto
+busco una corona,buscar_producto
+algo de menos de 700 pesos,buscar_producto
+tienen tulipanes,buscar_producto
+que cajas de flores venden,buscar_producto
+quiero un centro de mesa,buscar_producto
+busco suculentas,buscar_producto
+que productos hay,buscar_producto
+tienen lilium,buscar_producto
+quiero ver ramos economicos,buscar_producto
+algo elegante con orquidea,buscar_producto
+cuanto cuesta el ramo de rosas rojas,buscar_producto
+tienen macetas,buscar_producto
+que flores venden,buscar_producto
+busco un regalo con florero,buscar_producto
+quiero algo con lisianthus,buscar_producto
+arreglos de menos de 1000,buscar_producto
+cual es su arreglo mas barato,buscar_producto
+a que hora entregan,informacion
+cual es su horario,informacion
+entregan los domingos?,informacion
+cuanto cuesta el envio fragil,informacion
+hasta donde entregan,informacion
+llegan a zonas rurales?,informacion
+como cuido mis flores al recibirlas,informacion
+cada cuanto cambio el agua del florero,informacion
+puedo devolver un arreglo,informacion
+que pasa si mi arreglo llega maltratado,informacion
+como funciona el folio,informacion
+donde encuentro mi folio,informacion
+que vehiculos usan para entregar,informacion
+cuanto tarda una entrega,informacion
+entregan el mismo dia?,informacion
+que zonas cubren,informacion
+cuanto dura un ramo de rosas,informacion
+como conservo una orquidea,informacion
+hacen entregas con lluvia,informacion
+que pasa si no hay nadie para recibir,informacion
+como se calcula la distancia,informacion
+tienen reembolso,informacion
+que empaque usan,informacion
+como funciona el recomendador,informacion
+cuales son las reglas de traslado,informacion
+cual es el clima en marte,fuera_dominio
+receta de pastel,fuera_dominio
+quien gano el partido,fuera_dominio
+cuentame un chiste,fuera_dominio
+cuanto es 2 mas 2,fuera_dominio
+que es un agujero negro,fuera_dominio
+venden pizza?,fuera_dominio
+como arreglo mi computadora,fuera_dominio
+dame el resultado de la loteria,fuera_dominio
+que pelicula me recomiendas,fuera_dominio
+quien es el presidente,fuera_dominio
+como se dice hola en ingles,fuera_dominio
+escribe un poema sobre el mar,fuera_dominio
+cual es la capital de francia,fuera_dominio
+me ayudas con mi tarea de calculo,fuera_dominio
+tienes novia,fuera_dominio
+que hora es en japon,fuera_dominio
+venden boletos de avion,fuera_dominio
+como invierto en bolsa,fuera_dominio
+asdfgh,fuera_dominio
+jajaja,fuera_dominio
+eres tonto,fuera_dominio
+quiero comprar un celular,fuera_dominio
+reparan bicicletas,fuera_dominio
+hola buenos dias necesito informacion,saludo
+que tal buenas tardes,saludo
+hola floristeria,saludo
+holaa,saludo
+buenas tardes me ayudas,saludo
+hola una pregunta,saludo
+hola tengo una duda,saludo
+oye hola,saludo
+buen dia asistente,saludo
+hola que tal estas,saludo
+hola de nuevo,saludo
+saludos cordiales,saludo
+hey hola,saludo
+buenas noches tengo una pregunta,saludo
+hola hola,saludo
+que onda,saludo
+muchas gracias por todo,agradecimiento
+gracias muy amable,agradecimiento
+gracias eso es todo,agradecimiento
+excelente gracias,agradecimiento
+ok perfecto,agradecimiento
+de acuerdo gracias,agradecimiento
+gracias por la informacion,agradecimiento
+muchisimas gracias,agradecimiento
+gracias bonito dia,agradecimiento
+adios,agradecimiento
+hasta pronto,agradecimiento
+chao,agradecimiento
+gracias te lo agradezco,agradecimiento
+ya entendi gracias,agradecimiento
+muy bien gracias,agradecimiento
+sale gracias,agradecimiento
+donde anda mi pedido,rastreo_folio
+rastrea D2757CBE,rastreo_folio
+mi folio 4C1A9E20 como va,rastreo_folio
+quiero el estado de mi envio,rastreo_folio
+ya entregaron mi pedido?,rastreo_folio
+cual es el estado del folio 9A8B7C6D,rastreo_folio
+seguimiento folio 1F2E3D4C,rastreo_folio
+mi pedido ya va en camino?,rastreo_folio
+checa mi folio,rastreo_folio
+puedes buscar mi envio,rastreo_folio
+tengo un folio y quiero saber como va,rastreo_folio
+donde esta mi arreglo de flores,rastreo_folio
+consultar pedido,rastreo_folio
+rastreo de envio,rastreo_folio
+quiero saber donde esta mi orden,rastreo_folio
+que vehiculo lleva mi folio B326E069,rastreo_folio
+cuantos minutos faltan para mi pedido,rastreo_folio
+mi envio sigue registrado?,rastreo_folio
+revisa el pedido 0A1B2C3D,rastreo_folio
+estatus de mi pedido,rastreo_folio
+por que mi envio es fragil si solo son girasoles,pregunta_nivel
+no entiendo por que me salio fragil,pregunta_nivel
+por que me toco camioneta,pregunta_nivel
+por que el nivel de mi pedido es estandar,pregunta_nivel
+explicame el nivel de cuidado de mi folio,pregunta_nivel
+que significa que mi envio sea fragil,pregunta_nivel
+por que pago el costo extra,pregunta_nivel
+que regla corrigio mi pedido,pregunta_nivel
+por que la confianza es baja,pregunta_nivel
+que significa la confianza de 0 por ciento,pregunta_nivel
+por que el modelo preferia estandar,pregunta_nivel
+por que mi arreglo no puede ir en moto,pregunta_nivel
+por que me cambiaron a fragil,pregunta_nivel
+por que salio fragil el folio FAB6B42B,pregunta_nivel
+que es fragil,pregunta_nivel
+que es estandar,pregunta_nivel
+como saber si fragil o estandar para mi ramo con florero de vidrio,recomendar_cuidado
+quiero calcular el nivel de cuidado,recomendar_cuidado
+que cuidado necesita mi arreglo,recomendar_cuidado
+quiero enviar un ramo de rosas a coyoacan,recomendar_cuidado
+mandar orquideas a texcoco como se envian,recomendar_cuidado
+mi centro de mesa con agua como viaja,recomendar_cuidado
+quiero mandar unas flores,recomendar_cuidado
+quiero enviar un regalo,recomendar_cuidado
+como envio una corona funebre,recomendar_cuidado
+necesito mandar un arreglo con florero,recomendar_cuidado
+ayudame a programar el envio de mi ramo,recomendar_cuidado
+que nivel de cuidado tendria mi pedido,recomendar_cuidado
+mi caja de tulipanes iria fragil?,recomendar_cuidado
+en que vehiculo mandarian mi arreglo de lilium,recomendar_cuidado
+quiero saber si mi arreglo va en moto o camioneta,recomendar_cuidado
+hacer un envio nuevo,recomendar_cuidado
+quiero ver el catalogo de flores,buscar_producto
+tienen ramos de rosas rojas,buscar_producto
+que arreglos con girasol tienen,buscar_producto
+busco algo con orquideas,buscar_producto
+precios de sus arreglos,buscar_producto
+tienen algo menor a 600 pesos,buscar_producto
+que tienen en caja,buscar_producto
+quiero un arreglo con florero,buscar_producto
+venden coronas funebres,buscar_producto
+tienen alstroemeria,buscar_producto
+ramos baratos,buscar_producto
+el arreglo mas caro,buscar_producto
+quiero ver centros de mesa,buscar_producto
+tienen ramos con eucalipto,buscar_producto
+que precio tiene la orquidea blanca,buscar_producto
+hay arreglos con tulipanes,buscar_producto
+que hay en el catalogo,buscar_producto
+entregan los sabados,informacion
+cual es el horario de entrega,informacion
+cuanto cobran por envio,informacion
+cuanto tiempo tarda en llegar,informacion
+que hago si llega dañado,informacion
+como hago una devolucion,informacion
+me regresan mi dinero,informacion
+como debo cuidar un ramo,informacion
+cada cuando riego la orquidea,informacion
+cuanto duran los tulipanes,informacion
+donde pongo mis flores,informacion
+que es el folio,informacion
+como rastreo un envio,informacion
+que zonas consideran rurales,informacion
+desde donde calculan la distancia,informacion
+que es la zona periferia,informacion
+como deciden el nivel de cuidado,informacion
+quien decide si es fragil,informacion
+entregan con calor,informacion
+que pasa si no estoy en casa,informacion
+que empaque usa el envio fragil,informacion
+cuanto tardan en reembolsar,informacion
+cuales son las reglas para florero de vidrio,informacion
+hasta que hora entregan,informacion
+cual es el mejor equipo de futbol,fuera_dominio
+dime un dato curioso del espacio,fuera_dominio
+cuanto cuesta un auto,fuera_dominio
+como hago tacos,fuera_dominio
+quien invento la luz,fuera_dominio
+traduce esto al frances,fuera_dominio
+que dia es hoy en china,fuera_dominio
+quiero pedir comida,fuera_dominio
+me prestas dinero,fuera_dominio
+cual es tu color favorito,fuera_dominio
+hablame de dinosaurios,fuera_dominio
+resuelve esta ecuacion,fuera_dominio
+qqqq,fuera_dominio
+lalala,fuera_dominio
+como instalo windows,fuera_dominio
+que opinas de la politica,fuera_dominio
+por que mi envio salio especial,pregunta_nivel
+que significa nivel especial,pregunta_nivel
+por que me cobran 180 pesos,pregunta_nivel
+por que mi corona va en camioneta dedicada,pregunta_nivel
+por que el jarron se subio a especial,pregunta_nivel
+que diferencia hay entre fragil y especial,pregunta_nivel
+mi corona funebre va especial?,recomendar_cuidado
+como enviarian un jarron alto de vidrio,recomendar_cuidado
+mi arreglo de 120 cm que nivel necesita,recomendar_cuidado
+cuanto cuesta el envio especial,informacion
+que es el envio especial,informacion
+cuando un arreglo va especial,informacion
+que flores son toxicas para gatos,informacion
+que flores evitar con alergia,informacion

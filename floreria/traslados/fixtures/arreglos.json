@@ -1,0 +1,272 @@
+[
+  {
+    "model": "traslados.arreglo",
+    "pk": 1,
+    "fields": {
+      "nombre": "Ramo Clásico de 12 Rosas Rojas",
+      "tipo_arreglo": "ramo",
+      "flor_principal": "rosa",
+      "flor_secundaria": "nube",
+      "num_tallos": 12,
+      "altura_cm": 55,
+      "ancho_cm": 30,
+      "peso_kg": 1.2,
+      "florero_vidrio": false,
+      "incluye_agua": false,
+      "precio_mxn": "650.00",
+      "descripcion": "Doce rosas rojas de tallo largo con nube y papel coreano."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 2,
+    "fields": {
+      "nombre": "Ramo Girasoles del Campo",
+      "tipo_arreglo": "ramo",
+      "flor_principal": "girasol",
+      "flor_secundaria": "eucalipto",
+      "num_tallos": 9,
+      "altura_cm": 60,
+      "ancho_cm": 35,
+      "peso_kg": 1.4,
+      "florero_vidrio": false,
+      "incluye_agua": false,
+      "precio_mxn": "520.00",
+      "descripcion": "Girasoles con follaje de eucalipto, envuelto en papel kraft."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 3,
+    "fields": {
+      "nombre": "Florero de Tulipanes Holandeses",
+      "tipo_arreglo": "ramo",
+      "flor_principal": "tulipan",
+      "flor_secundaria": "ninguna",
+      "num_tallos": 15,
+      "altura_cm": 45,
+      "ancho_cm": 25,
+      "peso_kg": 2.6,
+      "florero_vidrio": true,
+      "incluye_agua": true,
+      "precio_mxn": "980.00",
+      "descripcion": "Tulipanes en florero de vidrio cilíndrico con agua."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 4,
+    "fields": {
+      "nombre": "Orquídea Phalaenopsis Blanca",
+      "tipo_arreglo": "maceta",
+      "flor_principal": "orquidea",
+      "flor_secundaria": "ninguna",
+      "num_tallos": 2,
+      "altura_cm": 55,
+      "ancho_cm": 25,
+      "peso_kg": 1.8,
+      "florero_vidrio": false,
+      "incluye_agua": false,
+      "precio_mxn": "890.00",
+      "descripcion": "Dos varas de orquídea en maceta de cerámica."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 5,
+    "fields": {
+      "nombre": "Caja Rosas Pastel y Hortensia",
+      "tipo_arreglo": "caja",
+      "flor_principal": "rosa",
+      "flor_secundaria": "hortensia",
+      "num_tallos": 18,
+      "altura_cm": 30,
+      "ancho_cm": 30,
+      "peso_kg": 1.9,
+      "florero_vidrio": false,
+      "incluye_agua": false,
+      "precio_mxn": "1150.00",
+      "descripcion": "Caja redonda con rosas pastel y hortensia azul en espuma floral."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 6,
+    "fields": {
+      "nombre": "Centro de Mesa Lilium Elegance",
+      "tipo_arreglo": "centro_mesa",
+      "flor_principal": "lilium",
+      "flor_secundaria": "lisianthus",
+      "num_tallos": 10,
+      "altura_cm": 45,
+      "ancho_cm": 50,
+      "peso_kg": 3.2,
+      "florero_vidrio": true,
+      "incluye_agua": true,
+      "precio_mxn": "1380.00",
+      "descripcion": "Lilium blanco y lisianthus en florero bajo de vidrio."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 7,
+    "fields": {
+      "nombre": "Suculentas en Maceta de Barro",
+      "tipo_arreglo": "maceta",
+      "flor_principal": "suculenta",
+      "flor_secundaria": "ninguna",
+      "num_tallos": 3,
+      "altura_cm": 18,
+      "ancho_cm": 20,
+      "peso_kg": 1.6,
+      "florero_vidrio": false,
+      "incluye_agua": false,
+      "precio_mxn": "340.00",
+      "descripcion": "Tres suculentas variadas en maceta de barro."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 8,
+    "fields": {
+      "nombre": "Ramo Girasol y Hortensia",
+      "tipo_arreglo": "ramo",
+      "flor_principal": "girasol",
+      "flor_secundaria": "hortensia",
+      "num_tallos": 8,
+      "altura_cm": 50,
+      "ancho_cm": 35,
+      "peso_kg": 1.3,
+      "florero_vidrio": false,
+      "incluye_agua": false,
+      "precio_mxn": "520.00",
+      "descripcion": "Girasoles con hortensia blanca; alegre pero delicado."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 9,
+    "fields": {
+      "nombre": "Corona Fúnebre Blanca",
+      "tipo_arreglo": "corona",
+      "flor_principal": "rosa",
+      "flor_secundaria": "clavel",
+      "num_tallos": 80,
+      "altura_cm": 110,
+      "ancho_cm": 90,
+      "peso_kg": 6.5,
+      "florero_vidrio": false,
+      "incluye_agua": false,
+      "precio_mxn": "2800.00",
+      "descripcion": "Corona sobre base de espuma con rosas y claveles blancos."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 10,
+    "fields": {
+      "nombre": "Arreglo Alto de Rosas en Jarrón",
+      "tipo_arreglo": "ramo",
+      "flor_principal": "rosa",
+      "flor_secundaria": "eucalipto",
+      "num_tallos": 36,
+      "altura_cm": 90,
+      "ancho_cm": 45,
+      "peso_kg": 4.8,
+      "florero_vidrio": true,
+      "incluye_agua": true,
+      "precio_mxn": "2300.00",
+      "descripcion": "Tres docenas de rosas en jarrón alto de vidrio."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 11,
+    "fields": {
+      "nombre": "Caja de Tulipanes Primavera",
+      "tipo_arreglo": "caja",
+      "flor_principal": "tulipan",
+      "flor_secundaria": "alstroemeria",
+      "num_tallos": 20,
+      "altura_cm": 28,
+      "ancho_cm": 35,
+      "peso_kg": 1.7,
+      "florero_vidrio": false,
+      "incluye_agua": false,
+      "precio_mxn": "990.00",
+      "descripcion": "Tulipanes de colores con alstroemeria en caja cuadrada."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 12,
+    "fields": {
+      "nombre": "Ramo Rosas y Lisianthus",
+      "tipo_arreglo": "ramo",
+      "flor_principal": "rosa",
+      "flor_secundaria": "lisianthus",
+      "num_tallos": 15,
+      "altura_cm": 50,
+      "ancho_cm": 32,
+      "peso_kg": 1.4,
+      "florero_vidrio": false,
+      "incluye_agua": false,
+      "precio_mxn": "870.00",
+      "descripcion": "Rosas rosas con lisianthus morado y papel de seda."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 13,
+    "fields": {
+      "nombre": "Centro de Mesa Rústico Girasol",
+      "tipo_arreglo": "centro_mesa",
+      "flor_principal": "girasol",
+      "flor_secundaria": "helecho",
+      "num_tallos": 7,
+      "altura_cm": 30,
+      "ancho_cm": 40,
+      "peso_kg": 2.0,
+      "florero_vidrio": false,
+      "incluye_agua": false,
+      "precio_mxn": "560.00",
+      "descripcion": "Girasoles y helecho en canasta de mimbre."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 14,
+    "fields": {
+      "nombre": "Orquídea Doble en Cristal",
+      "tipo_arreglo": "centro_mesa",
+      "flor_principal": "orquidea",
+      "flor_secundaria": "orquidea",
+      "num_tallos": 4,
+      "altura_cm": 65,
+      "ancho_cm": 30,
+      "peso_kg": 3.0,
+      "florero_vidrio": true,
+      "incluye_agua": false,
+      "precio_mxn": "1850.00",
+      "descripcion": "Orquídeas en contenedor de cristal con musgo."
+    }
+  },
+  {
+    "model": "traslados.arreglo",
+    "pk": 15,
+    "fields": {
+      "nombre": "Ramo Lilium y Clavel",
+      "tipo_arreglo": "ramo",
+      "flor_principal": "lilium",
+      "flor_secundaria": "clavel",
+      "num_tallos": 14,
+      "altura_cm": 65,
+      "ancho_cm": 40,
+      "peso_kg": 1.6,
+      "florero_vidrio": false,
+      "incluye_agua": false,
+      "precio_mxn": "640.00",
+      "descripcion": "Lilium rosa con claveles, ideal para cumpleaños."
+    }
+  }
+]

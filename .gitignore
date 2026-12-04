@@ -1,0 +1,36 @@
+# --- Python / Django ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+
+# Base de datos local: se recrea con
+#   python manage.py migrate && python manage.py loaddata arreglos
+db.sqlite3
+db.sqlite3-journal
+
+# Secretos (nunca al repositorio)
+.env
+.env.*
+
+# --- Copias de seguridad locales ---
+respaldos/
+*.zip
+
+# --- Editores y sistema ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Flutter ---
+# app_floristeria/ tiene su propio .gitignore (build/, .dart_tool/, etc.).
+*.apk
+*.aab
+build/
+
+# Los modelos .joblib de floreria/traslados/modelo/ SÍ se suben:
+# las pruebas y el servidor los necesitan.

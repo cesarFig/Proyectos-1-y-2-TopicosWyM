@@ -1,0 +1,23 @@
+pregunta,documento
+a que hora entregan,horarios_y_entregas
+entregan en domingo,horarios_y_entregas
+que pasa si no estoy en casa,horarios_y_entregas
+cuanto cuesta el envio fragil,niveles_de_cuidado
+que diferencia hay entre fragil y estandar,niveles_de_cuidado
+mi florero de vidrio puede ir en moto,reglas_de_traslado
+por que flores delicadas con calor van en camioneta,reglas_de_traslado
+quien decide el nivel de cuidado,como_funciona_recomendador
+que datos usa el recomendador,como_funciona_recomendador
+llegan a zonas rurales,zonas_y_cobertura
+como calculan la distancia,zonas_y_cobertura
+donde encuentro mi folio,folios_y_seguimiento
+como rastreo mi envio,folios_y_seguimiento
+cada cuanto cambio el agua,cuidado_de_flores
+cuanto duran las rosas,cuidado_de_flores
+como riego una orquidea,cuidado_de_flores
+mi arreglo llego maltratado,garantia_y_devoluciones
+puedo pedir reembolso,garantia_y_devoluciones
+que empaque usan,garantia_y_devoluciones
+cuanto cuesta el envio especial,niveles_de_cuidado
+que es el nivel especial,niveles_de_cuidado
+un jarron alto de vidrio como viaja,reglas_de_traslado
